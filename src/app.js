@@ -1,3 +1,5 @@
+const config = require("./config/config")
+const {router} = require("./handler/auth.handler")
 const express = require("express");
 
 const app = express();
@@ -10,6 +12,7 @@ app.get("/", (req, res)=> {
 })
 
 app.use("/products", require("./handler/product"))
+app.use("/api", router)
 
 app.use((_req, res)=>{
     res.status(404).send("Route not found")

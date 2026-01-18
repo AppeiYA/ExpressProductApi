@@ -1,4 +1,5 @@
 const express = require("express");
+const { AuthMiddleware, AdminAuthMiddleware } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
@@ -6,10 +7,10 @@ const router = express.Router();
 
 let products = [{ id: 1, name: "Phone", price: 400 }];
 
-router.get("/", (_req, res) => {
+router.get("/", AuthMiddleware, (_req, res) => {
   return res.json(products);
 });
-router.post("/", (req, res) => {
+router.post("/", AdminAuthMiddleware ,(req, res) => {
   const { name, price } = req.body;
   const productId = products.length + 1;
   const newProduct = { id: productId, name: name, price: price };
@@ -22,7 +23,7 @@ router.post("/", (req, res) => {
   });
 });
 
-router.get("/:id", (req, res) => {
+router.get("/:id", AuthMiddleware,(req, res) => {
   const id = parseInt(req.params.id);
   const product = products.find((p) => p.id === id);
 
@@ -36,7 +37,7 @@ router.get("/:id", (req, res) => {
   });
 });
 
-router.patch("/:id", (req, res) => {
+router.patch("/:id", AdminAuthMiddleware, (req, res) => {
   const id = parseInt(req.params.id);
   const product = products.find((p) => p.id === id);
 
@@ -54,7 +55,7 @@ router.patch("/:id", (req, res) => {
   });
 });
 
-router.delete("/:id", (req, res) => {
+router.delete("/:id", AdminAuthMiddleware, (req, res) => {
   const id = parseInt(req.params.id);
   const product = products.find((p) => p.id === id);
 
